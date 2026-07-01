@@ -3,59 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northern Nights Countdown</title>
+  <title>Northern Nights Festival Countdown</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
   <style>
-    body {
+    :root {
+      --forest-green: #1A3D2A;
+      --deep-forest: #0d1f15;
+      --river-blue: #2196F3;
+      --sunset-orange: #FF8C42;
+      --golden-yellow: #FFC107;
+      --earthy-brown: #3E2723;
+      --neon-teal: #42e695;
+      --accent-purple: #B865D6;
+      --gradient-main: linear-gradient(90deg, #42e695 0%, #3bb2b8 100%);
+      --gradient-warm: linear-gradient(135deg, #FF8C42 0%, #FFD700 100%);
+    }
+
+    * {
       margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
       min-height: 100vh;
-      background: linear-gradient(135deg, #07130f, #143522);
+      background: linear-gradient(135deg, var(--deep-forest) 0%, var(--forest-green) 50%, #0a2e1f 100%);
       color: white;
-      font-family: Arial, sans-serif;
+      font-family: 'Heebo', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated background elements */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(66, 230, 149, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(184, 101, 214, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite reverse;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(30px);
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      width: 100%;
     }
 
     .card {
-      max-width: 700px;
-      width: 100%;
-      padding: 34px 24px;
-      border-radius: 28px;
-      background: rgba(0, 0, 0, 0.5);
-      box-shadow: 0 0 42px rgba(132, 255, 189, 0.28);
+      padding: 48px 32px;
+      border-radius: 20px;
+      background: rgba(13, 31, 21, 0.7);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(66, 230, 149, 0.3);
+      box-shadow: 
+        0 0 60px rgba(66, 230, 149, 0.25),
+        0 0 30px rgba(184, 101, 214, 0.1),
+        inset 0 0 30px rgba(66, 230, 149, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(66, 230, 149, 0.6);
+      box-shadow: 
+        0 0 80px rgba(66, 230, 149, 0.35),
+        0 0 50px rgba(184, 101, 214, 0.15),
+        inset 0 0 30px rgba(66, 230, 149, 0.1);
+    }
+
+    .logo {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+      }
     }
 
     h1 {
-      font-size: clamp(2rem, 7vw, 4rem);
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 900;
       margin: 0;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      font-weight: 700;
+      color: var(--sunset-orange);
+      margin-top: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
     .date {
-      margin-top: 12px;
-      opacity: 0.8;
-      font-size: 1.2rem;
+      margin-top: 24px;
+      opacity: 0.9;
+      font-size: 1.1rem;
+      color: var(--golden-yellow);
+      font-weight: 600;
+    }
+
+    .location {
+      margin-top: 8px;
+      opacity: 0.7;
+      font-size: 0.95rem;
+      color: var(--neon-teal);
     }
 
     #countdown {
-      font-size: clamp(2rem, 8vw, 4rem);
-      font-weight: bold;
-      margin-top: 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      font-weight: 900;
+      margin-top: 36px;
+      margin-bottom: 12px;
+      background: var(--gradient-warm);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .countdown-labels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .countdown-labels div {
+      color: var(--neon-teal);
+      font-weight: 600;
     }
 
     .footer {
-      margin-top: 22px;
-      opacity: 0.8;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(66, 230, 149, 0.2);
+      opacity: 0.85;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--golden-yellow);
+      font-style: italic;
+    }
+
+    .cta {
+      margin-top: 28px;
+      display: inline-block;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--gradient-main);
+      color: var(--deep-forest);
+      text-decoration: none;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(66, 230, 149, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(66, 230, 149, 0.5);
+    }
+
+    .cta-button:active {
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .card {
+        padding: 36px 24px;
+      }
+
+      .countdown-labels {
+        gap: 8px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>🌲 Northern Nights 🎶</h1>
-    <div class="date">July 16, 2026</div>
-    <div id="countdown">Loading...</div>
-    <div class="footer">Pack the gear. Charge the phone. Pretend everyone is ready.</div>
+  <div class="container">
+    <div class="card">
+      <div class="logo">🌲 🎶</div>
+      <h1>Northern Nights</h1>
+      <div class="tagline">Festival</div>
+      <div class="date">July 16-19, 2026</div>
+      <div class="location">Eel River, California</div>
+      
+      <div id="countdown">Loading...</div>
+      
+      <div class="countdown-labels">
+        <div>Days</div>
+        <div>Hours</div>
+        <div>Minutes</div>
+        <div>Seconds</div>
+      </div>
+
+      <div class="footer">
+        Pack the gear. Charge the phone. <br>
+        Get ready for the magic in the redwoods.
+      </div>
+
+      <div class="cta">
+        <a href="https://www.northernnights.org/" class="cta-button" target="_blank">Learn More</a>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -66,7 +279,7 @@
       const distance = eventDate - now;
 
       if (distance <= 0) {
-        document.getElementById("countdown").innerHTML = "Festival time 🌲🎶";
+        document.getElementById("countdown").innerHTML = "🎉 Festival Time 🎶";
         return;
       }
 
@@ -76,7 +289,7 @@
       const seconds = Math.floor((distance / 1000) % 60);
 
       document.getElementById("countdown").innerHTML =
-        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        `${String(days).padStart(2, '0')} : ${String(hours).padStart(2, '0')} : ${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`;
     }
 
     updateCountdown();
