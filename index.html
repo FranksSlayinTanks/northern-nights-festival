@@ -7,16 +7,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
+      --festival-orange: #E8934F;
+      --dark-forest: #0d1f15;
       --forest-green: #1A3D2A;
-      --deep-forest: #0d1f15;
-      --river-blue: #2196F3;
-      --sunset-orange: #FF8C42;
+      --light-text: #FFFFFF;
       --golden-yellow: #FFC107;
-      --earthy-brown: #3E2723;
       --neon-teal: #42e695;
-      --accent-purple: #B865D6;
-      --gradient-main: linear-gradient(90deg, #42e695 0%, #3bb2b8 100%);
-      --gradient-warm: linear-gradient(135deg, #FF8C42 0%, #FFD700 100%);
     }
 
     * {
@@ -27,85 +23,93 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(135deg, var(--deep-forest) 0%, var(--forest-green) 50%, #0a2e1f 100%);
+      background: linear-gradient(135deg, var(--dark-forest) 0%, var(--forest-green) 50%, #0a2e1f 100%);
       color: white;
       font-family: 'Heebo', sans-serif;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
+      flex-direction: column;
+      padding: 0;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
-    /* Animated background elements */
+    /* Aerial redwood forest background */
     body::before {
       content: '';
-      position: absolute;
-      top: -50%;
-      right: -10%;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(66, 230, 149, 0.1) 0%, transparent 70%);
-      border-radius: 50%;
-      animation: float 6s ease-in-out infinite;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(232, 147, 79, 0.15) 0%, rgba(26, 61, 42, 0.3) 100%),
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><pattern id="trees" patternUnits="userSpaceOnUse" width="200" height="200"><polygon points="100,20 70,100 130,100" fill="%23154626" opacity="0.3"/><polygon points="100,60 50,150 150,150" fill="%231a6b38" opacity="0.25"/></pattern></defs><rect width="1200" height="800" fill="%230d1f15"/><rect width="1200" height="800" fill="url(%23trees)"/></svg>');
+      background-size: cover;
+      background-position: center;
       pointer-events: none;
+      z-index: 0;
     }
 
-    body::after {
-      content: '';
-      position: absolute;
-      bottom: -10%;
-      left: -10%;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(184, 101, 214, 0.08) 0%, transparent 70%);
-      border-radius: 50%;
-      animation: float 8s ease-in-out infinite reverse;
-      pointer-events: none;
+    /* Orange header bar */
+    .header {
+      background: var(--festival-orange);
+      padding: 20px 40px;
+      text-align: left;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
-    @keyframes float {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(30px);
-      }
+    .header-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 900;
+      color: var(--dark-forest);
+      letter-spacing: 1px;
     }
 
+    .header-logo-small {
+      font-size: 0.8em;
+      opacity: 0.8;
+    }
+
+    /* Main container */
     .container {
       position: relative;
       z-index: 1;
-      max-width: 700px;
-      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
     }
 
     .card {
-      padding: 48px 32px;
-      border-radius: 20px;
-      background: rgba(13, 31, 21, 0.7);
+      max-width: 800px;
+      width: 100%;
+      padding: 60px 48px;
+      border-radius: 16px;
+      background: rgba(13, 31, 21, 0.85);
       backdrop-filter: blur(10px);
-      border: 2px solid rgba(66, 230, 149, 0.3);
+      border: 2px solid var(--festival-orange);
       box-shadow: 
-        0 0 60px rgba(66, 230, 149, 0.25),
-        0 0 30px rgba(184, 101, 214, 0.1),
-        inset 0 0 30px rgba(66, 230, 149, 0.05);
+        0 0 60px rgba(232, 147, 79, 0.3),
+        0 0 30px rgba(66, 230, 149, 0.1),
+        inset 0 0 30px rgba(232, 147, 79, 0.05);
       transition: all 0.3s ease;
     }
 
     .card:hover {
-      border-color: rgba(66, 230, 149, 0.6);
+      border-color: var(--festival-orange);
       box-shadow: 
-        0 0 80px rgba(66, 230, 149, 0.35),
-        0 0 50px rgba(184, 101, 214, 0.15),
-        inset 0 0 30px rgba(66, 230, 149, 0.1);
+        0 0 80px rgba(232, 147, 79, 0.4),
+        0 0 50px rgba(66, 230, 149, 0.15),
+        inset 0 0 30px rgba(232, 147, 79, 0.1);
+      transform: translateY(-4px);
     }
 
     .logo {
-      font-size: 3rem;
-      margin-bottom: 12px;
+      font-size: 3.5rem;
+      margin-bottom: 16px;
       animation: pulse 2s ease-in-out infinite;
     }
 
@@ -116,7 +120,7 @@
       }
       50% {
         opacity: 0.8;
-        transform: scale(1.05);
+        transform: scale(1.08);
       }
     }
 
@@ -125,131 +129,168 @@
       font-size: clamp(2.5rem, 8vw, 4.5rem);
       font-weight: 900;
       margin: 0;
-      background: var(--gradient-main);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--festival-orange);
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
+      line-height: 1.1;
     }
 
     .tagline {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      font-size: clamp(1rem, 3vw, 1.5rem);
       font-weight: 700;
-      color: var(--sunset-orange);
-      margin-top: 8px;
-      letter-spacing: 1px;
+      color: var(--golden-yellow);
+      margin-top: 12px;
+      letter-spacing: 2px;
       text-transform: uppercase;
     }
 
-    .date {
-      margin-top: 24px;
-      opacity: 0.9;
-      font-size: 1.1rem;
-      color: var(--golden-yellow);
-      font-weight: 600;
+    .details {
+      margin-top: 28px;
+      padding: 20px 0;
+      border-top: 2px solid rgba(232, 147, 79, 0.3);
+      border-bottom: 2px solid rgba(232, 147, 79, 0.3);
+    }
+
+    .date-display {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--festival-orange);
+      font-weight: 700;
+      letter-spacing: 1px;
     }
 
     .location {
       margin-top: 8px;
-      opacity: 0.7;
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--neon-teal);
+      font-weight: 600;
+      letter-spacing: 0.5px;
     }
 
     #countdown {
       font-family: 'Montserrat', sans-serif;
-      font-size: clamp(2.5rem, 10vw, 5rem);
+      font-size: clamp(3rem, 12vw, 6rem);
       font-weight: 900;
-      margin-top: 36px;
-      margin-bottom: 12px;
-      background: var(--gradient-warm);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: 1px;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      color: var(--festival-orange);
+      letter-spacing: 2px;
+      text-shadow: 0 2px 10px rgba(232, 147, 79, 0.3);
     }
 
     .countdown-labels {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-top: 20px;
-      font-size: 0.85rem;
-      opacity: 0.8;
+      gap: 16px;
+      margin-top: 24px;
+      font-size: 0.9rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
     }
 
     .countdown-labels div {
       color: var(--neon-teal);
-      font-weight: 600;
+      font-weight: 700;
+      padding-top: 8px;
+      border-top: 2px solid rgba(66, 230, 149, 0.4);
     }
 
     .footer {
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(66, 230, 149, 0.2);
-      opacity: 0.85;
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--golden-yellow);
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 2px solid rgba(232, 147, 79, 0.2);
+      opacity: 0.9;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--light-text);
       font-style: italic;
     }
 
-    .cta {
-      margin-top: 28px;
-      display: inline-block;
+    .cta-buttons {
+      margin-top: 36px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     .cta-button {
       display: inline-block;
-      padding: 14px 32px;
-      background: var(--gradient-main);
-      color: var(--deep-forest);
+      padding: 16px 40px;
+      background: var(--festival-orange);
+      color: var(--dark-forest);
       text-decoration: none;
-      border-radius: 50px;
+      border-radius: 8px;
       font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 900;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
       border: none;
       cursor: pointer;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(66, 230, 149, 0.3);
+      box-shadow: 0 4px 15px rgba(232, 147, 79, 0.4);
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
     }
 
     .cta-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(66, 230, 149, 0.5);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(232, 147, 79, 0.6);
+      background: #f0a967;
     }
 
     .cta-button:active {
-      transform: translateY(0);
+      transform: translateY(-1px);
+    }
+
+    .cta-button.secondary {
+      background: transparent;
+      border: 2px solid var(--festival-orange);
+      color: var(--festival-orange);
+    }
+
+    .cta-button.secondary:hover {
+      background: rgba(232, 147, 79, 0.1);
     }
 
     /* Responsive adjustments */
     @media (max-width: 600px) {
+      .header {
+        padding: 16px 24px;
+      }
+
       .card {
-        padding: 36px 24px;
+        padding: 40px 24px;
       }
 
       .countdown-labels {
         gap: 8px;
       }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .cta-button {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="header">
+    <div class="header-logo">🌲 Northern Nights <span class="header-logo-small">FESTIVAL</span></div>
+  </div>
+
   <div class="container">
     <div class="card">
-      <div class="logo">🌲 🎶</div>
-      <h1>Northern Nights</h1>
-      <div class="tagline">Festival</div>
-      <div class="date">July 16-19, 2026</div>
-      <div class="location">Eel River, California</div>
+      <div class="logo">🎶</div>
+      <h1>Coming Soon</h1>
+      <div class="tagline">Northern Nights Festival</div>
+      
+      <div class="details">
+        <div class="date-display">July 16-19, 2026</div>
+        <div class="location">🏕️ Dragon's Valley Campground, California</div>
+      </div>
       
       <div id="countdown">Loading...</div>
       
@@ -261,12 +302,12 @@
       </div>
 
       <div class="footer">
-        Pack the gear. Charge the phone. <br>
-        Get ready for the magic in the redwoods.
+        Experience the magic of Northern Nights Festival in the heart of the redwoods. Pack your gear, charge your phone, and get ready for unforgettable moments surrounded by ancient forests and incredible music.
       </div>
 
-      <div class="cta">
-        <a href="https://www.northernnights.org/" class="cta-button" target="_blank">Learn More</a>
+      <div class="cta-buttons">
+        <a href="https://www.northernnights.org/" class="cta-button" target="_blank">🎟️ Buy Tickets</a>
+        <a href="https://www.northernnights.org/" class="cta-button secondary" target="_blank">Learn More</a>
       </div>
     </div>
   </div>
@@ -279,7 +320,7 @@
       const distance = eventDate - now;
 
       if (distance <= 0) {
-        document.getElementById("countdown").innerHTML = "🎉 Festival Time 🎶";
+        document.getElementById("countdown").innerHTML = "🎉 Festival Time! 🎶";
         return;
       }
 
@@ -289,7 +330,7 @@
       const seconds = Math.floor((distance / 1000) % 60);
 
       document.getElementById("countdown").innerHTML =
-        `${String(days).padStart(2, '0')} : ${String(hours).padStart(2, '0')} : ${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`;
+        `${String(days).padStart(2, '0')}   ${String(hours).padStart(2, '0')}   ${String(minutes).padStart(2, '0')}   ${String(seconds).padStart(2, '0')}`;
     }
 
     updateCountdown();
