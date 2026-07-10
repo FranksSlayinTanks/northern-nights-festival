@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northern Nights Festival - Party Planning Checklist</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --festival-orange: #E8934F;
+      --dark-forest: #0d1f15;
+      --forest-green: #1A3D2A;
+      --light-text: #FFFFFF;
+      --golden-yellow: #FFC107;
+      --neon-teal: #42e695;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--dark-forest) 0%, var(--forest-green) 50%, #0a2e1f 100%);
+      color: white;
+      font-family: 'Heebo', sans-serif;
+      padding: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(232, 147, 79, 0.15) 0%, rgba(26, 61, 42, 0.3) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .header {
+      background: var(--festival-orange);
+      padding: 20px 40px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 900;
+      color: var(--dark-forest);
+      letter-spacing: 1px;
+    }
+
+    .header-nav a {
+      color: var(--dark-forest);
+      text-decoration: none;
+      font-weight: 700;
+      margin-left: 30px;
+      transition: opacity 0.3s ease;
+    }
+
+    .header-nav a:hover {
+      opacity: 0.7;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+      font-weight: 900;
+      color: var(--festival-orange);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--golden-yellow);
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .control-btn {
+      padding: 12px 24px;
+      background: var(--festival-orange);
+      color: var(--dark-forest);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(232, 147, 79, 0.4);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .control-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(232, 147, 79, 0.6);
+    }
+
+    .progress-bar {
+      background: rgba(13, 31, 21, 0.85);
+      border: 2px solid var(--festival-orange);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, var(--festival-orange), var(--golden-yellow));
+      height: 12px;
+      border-radius: 6px;
+      margin: 12px 0;
+      box-shadow: 0 0 20px rgba(232, 147, 79, 0.5);
+    }
+
+    .progress-text {
+      font-size: 1rem;
+      color: var(--neon-teal);
+      font-weight: 600;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .category {
+      background: rgba(13, 31, 21, 0.85);
+      border: 2px solid var(--festival-orange);
+      border-radius: 12px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(232, 147, 79, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .category:hover {
+      border-color: var(--golden-yellow);
+      box-shadow: 0 0 40px rgba(232, 147, 79, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .category-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--festival-orange);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-icon {
+      font-size: 1.5rem;
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 6px;
+      background: rgba(66, 230, 149, 0.05);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .checklist-item:hover {
+      background: rgba(66, 230, 149, 0.1);
+    }
+
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: var(--festival-orange);
+    }
+
+    .checklist-item label {
+      flex: 1;
+      cursor: pointer;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    .checklist-item input[type="checkbox"]:checked + label {
+      color: var(--golden-yellow);
+      text-decoration: line-through;
+    }
+
+    .add-item-form {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(232, 147, 79, 0.3);
+      display: flex;
+      gap: 8px;
+    }
+
+    .add-item-form input {
+      flex: 1;
+      padding: 8px 12px;
+      background: rgba(66, 230, 149, 0.1);
+      border: 1px solid var(--neon-teal);
+      border-radius: 4px;
+      color: white;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .add-item-form input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .add-item-form button {
+      padding: 8px 16px;
+      background: var(--neon-teal);
+      border: none;
+      border-radius: 4px;
+      color: var(--dark-forest);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+    }
+
+    .add-item-form button:hover {
+      background: #5ff8a8;
+      transform: scale(1.05);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 40px;
+      border-top: 2px solid rgba(232, 147, 79, 0.2);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .header-nav {
+        width: 100%;
+      }
+
+      .header-nav a {
+        margin-left: 0;
+        margin-right: 16px;
+      }
+
+      .checklist-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        flex-direction: column;
+      }
+
+      .control-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-logo">🌲 Northern Nights Festival</div>
+    <div class="header-nav">
+      <a href="index.html">← Back to Countdown</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h1>🎉 Party Planning Checklist</h1>
+    <div class="subtitle">Get ready for an epic event! Check off items as you prepare.</div>
+
+    <div class="progress-bar">
+      <div class="progress-text">Progress: <span id="progress">0</span>% Complete</div>
+      <div class="progress-fill" style="width: 0%" id="progressFill"></div>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn" onclick="checkAll()">✓ Check All</button>
+      <button class="control-btn" onclick="uncheckAll()">✗ Uncheck All</button>
+      <button class="control-btn" onclick="exportList()">📥 Export List</button>
+      <button class="control-btn" onclick="clearData()">🔄 Reset</button>
+    </div>
+
+    <div class="checklist-grid" id="checklistGrid"></div>
+
+    <div class="footer">
+      💡 Tip: Your checklist is saved automatically to your browser. Share this page with your party crew!
+    </div>
+  </div>
+
+  <script>
+    const checklistData = {
+      "🚐 Travel Trailer Essentials": [
+        "Hitch and safety chains secured",
+        "Tire pressure checked",
+        "Lights and brakes tested",
+        "Fresh water tank filled",
+        "Waste tank emptied",
+        "Propane tank checked",
+        "Electrical hookups tested",
+        "Sewer line supplies (adapters, hose)",
+        "Hitching equipment and ramps",
+        "Exterior lights functional",
+        "Interior appliances working",
+        "Bathroom/shower supplies",
+        "Door locks secure",
+        "Roof vent and fans clean"
+      ],
+      "🍔 Food & Cooking": [
+        "Coolers and ice packs",
+        "Non-perishable snacks",
+        "Beverages (water, juice, sodas)",
+        "Cooking utensils (spatula, tongs, knives)",
+        "Cookware (pots, pans, skewers)",
+        "Plates, bowls, cups, utensils",
+        "Cutting board and knife",
+        "Grilling fuel and lighter",
+        "Trash bags and compost bin",
+        "Dish soap and sponges",
+        "Paper towels and napkins",
+        "Food storage containers",
+        "BBQ sauce and condiments",
+        "Breakfast items and coffee/tea"
+      ],
+      "🥤 Beverages": [
+        "Beer and hard seltzers",
+        "Wine and spirits",
+        "Non-alcoholic drinks",
+        "Mixers (soda, juice, tonic)",
+        "Ice and ice chest",
+        "Cups and glasses",
+        "Bottle opener and corkscrew",
+        "Drink dispensers or pitchers",
+        "Straws and stirrers",
+        "Bar napkins",
+        "Shot glasses (optional)",
+        "Drink labels/markers"
+      ],
+      "🎨 Décor & Ambiance": [
+        "String lights and lanterns",
+        "Candles and candle holders",
+        "Decorative flags or banners",
+        "Tablecloths and runners",
+        "Centerpieces and vases",
+        "Party balloons",
+        "Hanging decorations",
+        "LED strip lights",
+        "Outdoor rugs",
+        "Throw pillows and blankets",
+        "Photo backdrop or frame",
+        "Signage and welcome board"
+      ],
+      "🏥 Health & Safety": [
+        "First aid kit",
+        "Hand sanitizer and soap",
+        "Sunscreen (SPF 30+)",
+        "Bug spray and mosquito repellent",
+        "Allergy medications",
+        "Pain relievers (ibuprofen, aspirin)",
+        "Antacids and anti-diarrheal",
+        "Bandages and gauze",
+        "Antiseptic wipes",
+        "Emergency contact list",
+        "Flashlights and batteries",
+        "Whistle or horn",
+        "Fire extinguisher",
+        "Rope and carabiners"
+      ],
+      "👕 Clothing & Personal": [
+        "Change of clothes per person",
+        "Comfortable walking shoes",
+        "Closed-toe shoes for safety",
+        "Rain jacket or poncho",
+        "Hat or visor",
+        "Swimsuit and towel",
+        "Sleepwear",
+        "Jacket or sweater (nights get cold)",
+        "Extra socks",
+        "Undergarments",
+        "Toiletries (toothbrush, toothpaste)",
+        "Shampoo and soap",
+        "Deodorant",
+        "Medication (prescriptions)"
+      ],
+      "📱 Entertainment & Tech": [
+        "Portable speaker",
+        "Phone chargers and cables",
+        "Power bank/battery pack",
+        "Headphones",
+        "Bluetooth speaker",
+        "Camping games (cards, board games)",
+        "Sports equipment (frisbee, cornhole)",
+        "Firewood and matches",
+        "Portable projector (optional)",
+        "Campfire cooking kit",
+        "Glow sticks or light-up items",
+        "Streaming device or laptop"
+      ],
+      "🔧 Tools & Equipment": [
+        "Multi-tool or knife",
+        "Hammer and nails",
+        "Duct tape and zip ties",
+        "Rope and twine",
+        "Bungee cords",
+        "Screwdrivers (multiple sizes)",
+        "Adjustable wrench",
+        "Flashlight and extra batteries",
+        "Folding chairs (outdoor seating)",
+        "Folding table",
+        "Tent or canopy (if needed)",
+        "Tarp for emergencies",
+        "Tool box or bag"
+      ],
+      "🧹 Cleanup & Supplies": [
+        "Trash bags (large and small)",
+        "Recycling bin",
+        "Compost bin",
+        "Broom and dustpan",
+        "Mop and bucket",
+        "Paper towels",
+        "Cleaning spray",
+        "Toilet paper",
+        "Wet wipes",
+        "Vacuum (if staying in trailer)",
+        "Laundry supplies",
+        "Odor eliminator spray"
+      ],
+      "📋 Planning & Prep": [
+        "Festival schedule and map",
+        "Parking pass or confirmation",
+        "Vehicle registration and insurance",
+        "Identification (ID, passport if needed)",
+        "Reservation confirmation",
+        "Weather forecast checked",
+        "Shared list with guests",
+        "Backup transportation plan",
+        "Campsite layout planned",
+        "Vehicle pre-trip inspection done",
+        "Budget set and tracked",
+        "Guest list and contact info"
+      ]
+    };
+
+    function initializeChecklist() {
+      const grid = document.getElementById('checklistGrid');
+      grid.innerHTML = '';
+
+      Object.keys(checklistData).forEach(category => {
+        const categoryDiv = document.createElement('div');
+        categoryDiv.className = 'category';
+
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'category-title';
+        const icon = category.split(' ')[0];
+        titleDiv.innerHTML = `<span class="category-icon">${icon}</span><span>${category.split(' ').slice(1).join(' ')}</span>`;
+        categoryDiv.appendChild(titleDiv);
+
+        const itemsDiv = document.createElement('div');
+        itemsDiv.className = 'checklist-items';
+
+        checklistData[category].forEach((item, index) => {
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'checklist-item';
+
+          const checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.id = `${category}-${index}`;
+          checkbox.onchange = () => saveData();
+
+          const label = document.createElement('label');
+          label.htmlFor = `${category}-${index}`;
+          label.textContent = item;
+
+          itemDiv.appendChild(checkbox);
+          itemDiv.appendChild(label);
+          itemsDiv.appendChild(itemDiv);
+        });
+
+        const addForm = document.createElement('div');
+        addForm.className = 'add-item-form';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.placeholder = 'Add custom item...';
+        input.onkeypress = (e) => {
+          if (e.key === 'Enter') addCustomItem(category, input, itemsDiv);
+        };
+        const button = document.createElement('button');
+        button.textContent = '+';
+        button.onclick = () => addCustomItem(category, input, itemsDiv);
+
+        addForm.appendChild(input);
+        addForm.appendChild(button);
+        itemsDiv.appendChild(addForm);
+
+        categoryDiv.appendChild(itemsDiv);
+        grid.appendChild(categoryDiv);
+      });
+
+      loadData();
+      updateProgress();
+    }
+
+    function addCustomItem(category, input, itemsDiv) {
+      const newItem = input.value.trim();
+      if (!newItem) return;
+
+      const itemDiv = document.createElement('div');
+      itemDiv.className = 'checklist-item';
+
+      const uniqueId = `${category}-custom-${Date.now()}`;
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.id = uniqueId;
+      checkbox.onchange = () => saveData();
+
+      const label = document.createElement('label');
+      label.htmlFor = uniqueId;
+      label.textContent = newItem;
+
+      itemDiv.appendChild(checkbox);
+      itemDiv.appendChild(label);
+
+      itemsDiv.insertBefore(itemDiv, itemsDiv.lastElementChild);
+      input.value = '';
+      saveData();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+      const checkedCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+      const percentage = allCheckboxes.length ? Math.round((checkedCheckboxes.length / allCheckboxes.length) * 100) : 0;
+
+      document.getElementById('progress').textContent = percentage;
+      document.getElementById('progressFill').style.width = percentage + '%';
+    }
+
+    function saveData() {
+      const data = {};
+      document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        data[checkbox.id] = checkbox.checked;
+      });
+      localStorage.setItem('checklistData', JSON.stringify(data));
+      updateProgress();
+    }
+
+    function loadData() {
+      const data = JSON.parse(localStorage.getItem('checklistData') || '{}');
+      Object.keys(data).forEach(id => {
+        const checkbox = document.getElementById(id);
+        if (checkbox) checkbox.checked = data[id];
+      });
+      updateProgress();
+    }
+
+    function checkAll() {
+      document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        checkbox.checked = true;
+      });
+      saveData();
+    }
+
+    function uncheckAll() {
+      document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+        checkbox.checked = false;
+      });
+      saveData();
+    }
+
+    function exportList() {
+      let exportText = '🎉 NORTHERN NIGHTS FESTIVAL - PARTY PLANNING CHECKLIST\n\n';
+      
+      document.querySelectorAll('.category').forEach(category => {
+        const title = category.querySelector('.category-title').textContent;
+        exportText += `\n${title}\n${'='.repeat(40)}\n`;
+        
+        category.querySelectorAll('.checklist-item').forEach(item => {
+          const checkbox = item.querySelector('input[type="checkbox"]');
+          const label = item.querySelector('label').textContent;
+          const checked = checkbox.checked ? '✓' : '☐';
+          if (label.trim()) exportText += `${checked} ${label}\n`;
+        });
+      });
+
+      exportText += `\n\nGenerated: ${new Date().toLocaleString()}\n`;
+      
+      const blob = new Blob([exportText], { type: 'text/plain' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Northern-Nights-Checklist.txt';
+      a.click();
+    }
+
+    function clearData() {
+      if (confirm('Are you sure? This will reset all checkmarks.')) {
+        localStorage.removeItem('checklistData');
+        location.reload();
+      }
+    }
+
+    initializeChecklist();
+  </script>
+</body>
+</html>
